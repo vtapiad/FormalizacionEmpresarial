@@ -1,0 +1,7 @@
+LICENSE
+README.md
+setup.py
+src/TuEmpresa_chabot.egg-info/PKG-INFO
+src/TuEmpresa_chabot.egg-info/SOURCES.txt
+src/TuEmpresa_chabot.egg-info/dependency_links.txt
+src/TuEmpresa_chabot.egg-info/top_level.txt

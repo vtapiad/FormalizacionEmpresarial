@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+ 	<head>
+ 		<title>Chatbot</title>
+ 		<link href="https://maxcdn.bootstrapcdn.com/bootstrap/4.1.1/css/bootstrap.min.css" rel="stylesheet" id="bootstrap-css">
+ 		<link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.5.0/css/all.css" integrity="sha384-B4dIYHKNBt8Bc12p+WXckhzcICo0wtJAoU8YZTY5qE0Id1GSseTk6S+L3BlXeVIU" crossorigin="anonymous">
+ 		<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+ 		<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.1.1/js/bootstrap.min.js"></script>
+ 		<link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='style.css')}}"/>
+ 	</head>
+	
+	
+	<body>
+		<div class="container-fluid h-100">
+			<div class="row justify-content-center h-100">		
+				<div class="col-md-8 col-xl-6 chat">
+					<div class="card">
+						<div class="card-header msg_head">
+							<div class="d-flex bd-highlight">
+								<div class="img_cont">
+									<img src="https://s3.amazonaws.com/documentos.api.gob.pe/iyauh06gg1q2zgu0tsaffvpdj1zg?response-content-disposition=inline%3B%20filename%3D%221.png%22%3B%20filename%2A%3DUTF-8%27%271.png&response-content-type=image%2Fpng&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAJREKOSPKMJFYJDAQ%2F20251227%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20251227T012309Z&X-Amz-Expires=300&X-Amz-SignedHeaders=host&X-Amz-Signature=89093fa0fdcce8811191be28ebaf53c9850299e55964e84569c11931f48a8e5f" class="rounded-circle user_img">
+									<!-- <img src="https://cdn-icons-png.flaticon.com/512/387/387569.png" class="rounded-circle user_img">
+									<img src="https://www.prdistribution.com/spirit/uploads/pressreleases/2019/newsreleases/d83341deb75c4c4f6b113f27b1e42cd8-chatbot-florence-already-helps-thousands-of-patients-to-remember-their-medication.png" class="rounded-circle user_img"> -->
+									<span class="online_icon"></span>
+								</div>
+								<div class="user_info">
+									<span>Tu Empresa Chatbot</span>
+									<p>Realiza una consulta.</p>
+								</div>
+							</div>
+						</div>
+						<div id="messageFormeight" class="card-body msg_card_body">
+							
+							
+						</div>
+						<div class="card-footer">
+							<form id="messageArea" class="input-group">
+                                <input type="text" id="text" name="msg" placeholder="Ingrese su Consulta..." autocomplete="off" class="form-control type_msg" required/>
+								<div class="input-group-append">
+									<button type="submit" id="send" class="input-group-text send_btn"><i class="fas fa-location-arrow"></i></button>
+								</div>
+							</form>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		
+		<script>
+			$(document).ready(function() {
+				$("#messageArea").on("submit", function(event) {
+					const date = new Date();
+					const hour = date.getHours();
+					const minute = date.getMinutes();
+					const str_time = hour+":"+minute;
+					var rawText = $("#text").val();
+
+					var userHtml = '<div class="d-flex justify-content-end mb-4"><div class="msg_cotainer_send">' + rawText + '<span class="msg_time_send">'+ str_time + '</span></div><div class="img_cont_msg"><img src="https://i.ibb.co/d5b84Xw/Untitled-design.png" class="rounded-circle user_img_msg"></div></div>';
+					
+					$("#text").val("");
+					$("#messageFormeight").append(userHtml);
+
+					$.ajax({
+						data: {
+							msg: rawText,	
+						},
+						type: "POST",
+						url: "/get",
+					}).done(function(data) {
+						var formatted = data.replace(/\n/g, "<br>");
+						var botHtml =
+							'<div class="d-flex justify-content-start mb-4">' +
+							'<div class="img_cont_msg">' +
+							'<img src="https://cdn-icons-png.flaticon.com/128/5828/5828573.png" class="rounded-circle user_img_msg">' +
+							'</div>' +
+							'<div class="msg_cotainer">' +
+							formatted +
+							'<span class="msg_time">' + str_time + '</span>' +
+							'</div></div>';
+
+						$("#messageFormeight").append(botHtml);
+					});
+					event.preventDefault();
+				});
+			});
+		</script>
+        
+    </body>
+</html>
